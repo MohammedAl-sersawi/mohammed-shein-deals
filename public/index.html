@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammed SHEIN Deals</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Mohammed <b>SHEIN Deals</b></a><a class="admin-link" href="/admin.html">لوحة الإدارة</a></div></header>
+<main class="wrap">
+<section class="hero"><span class="eyebrow">عروض وروابط التسوق</span><h1>اكتشف أحدث عروض SHEIN</h1><p>تابع الحملات النشطة واختر طريقة فتح العرض المناسبة لك.</p></section>
+<div id="status" class="notice">جاري تحميل العروض...</div><section id="campaigns" class="cards"></section>
+</main><footer>Mohammed SHEIN Deals · جميع الحقوق محفوظة</footer>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){try{const r=await fetch("/api/campaigns");const data=await r.json();if(!r.ok)throw Error(data.error||"تعذر التحميل");document.querySelector("#status").remove();const root=document.querySelector("#campaigns");if(!data.length){root.innerHTML='<div class="empty">لا توجد عروض نشطة حالياً. تابعنا قريباً.</div>';return;}root.innerHTML=data.map(c=>`<article class="campaign">${c.image_url?`<img class="cover" src="${esc(c.image_url)}" alt="">`:""}<div class="content"><h2>${esc(c.title)}</h2><p>${esc(c.description)}</p>${c.code?`<div class="code">كود الخصم: <b>${esc(c.code)}</b></div>`:""}<div class="actions"><a class="btn primary" href="/r/${c.id}?to=app&src=website">فتح التطبيق</a><a class="btn secondary" href="/r/${c.id}?to=web&src=website">فتح الموقع</a></div></div></article>`).join("");}catch(e){document.querySelector("#status").textContent=e.message;}}
+load();
+</script></body></html>

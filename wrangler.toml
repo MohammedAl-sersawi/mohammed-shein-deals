@@ -1,0 +1,9 @@
+name = "mohammed-shein-deals"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mohammed-shein-deals-db"
+database_id = "d8f25c91-3ad9-4094-b53d-5fd2949df838"
+migrations_dir = "migrations"
